@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Specimen Locality Kit v0.2 デモ（試験用）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Specimen Locality Kit v0.2</h1><p>Choose a sample, then compare the original label with possible matches. The historical example mode offers 22 reviewed cases.</p><a href="https://github.com/mush-dot-com/specimen-locality-kit">GitHub</a> · <a href="./licenses.txt">Sources &amp; licenses</a>
+      <p class="subtitle">標本ラベル地名検索エンジン（ローカル完結・オフライン検索デモ）</p>
+      <div class="disclaimer" role="note">
+        <strong>注意：</strong>これは<strong>試験用であり採集記録・地名マスタではない</strong>架空データ（<code>synthetic</code>）デモです。
+        実座標・実ラベル写真・実ユーザー台帳は含まれません。また、外部API・リモートフォント・テレメトリーは一切使用しません。
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="mode-heading">
+        <h2 id="mode-heading">データモード</h2>
+        <div class="preset-grid">
+          <label><input type="radio" name="dataset-mode" value="synthetic" checked /> 架空フィクスチャ（v0.1 受け入れテスト L01–L11）</label>
+          <label><input type="radio" name="dataset-mode" value="world-history" /> 実出典・検証済み旧地名例（World History v3: reviewed-examples + country-research-status）</label>
+        </div>
+        <p id="dataset-mode-note" class="readonly-note">
+          現在は架空フィクスチャ（synthetic）を検索します。実出典モードでは同梱の一次資料・検証例と国別収録状況を参照します（外部通信なし）。
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="presets-heading">
+        <h2 id="presets-heading">固定サンプル入力</h2>
+        <div id="preset-buttons" class="preset-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">検索入力</h2>
+        <form id="search-form" novalidate>
+          <div class="field-full">
+            <label for="verbatim-locality">地名（ラベル原文 / <code>verbatimLocality</code>）</label>
+            <textarea
+              id="verbatim-locality"
+              name="verbatimLocality"
+              rows="2"
+              placeholder="例: Mount Aoba / Takahara Town / Ran Tum"
+            ></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="country-code">国コード（<code>countryCode</code>）</label>
+              <input id="country-code" name="countryCode" type="text" placeholder="例: JP, FR, VR" />
+            </div>
+            <div class="field">
+              <label for="country-text">国名（<code>countryText</code>）</label>
+              <input id="country-text" name="countryText" type="text" placeholder="例: Japan, France, Veridia" />
+            </div>
+            <div class="field">
+              <label for="feature-type">種別（<code>featureType</code>）</label>
+              <select id="feature-type" name="featureType">
+                <option value="">指定なし</option>
+                <option value="mountain">mountain（山）</option>
+                <option value="river">river（河川）</option>
+                <option value="island">island（島）</option>
+                <option value="locality">locality（地域・地点）</option>
+                <option value="municipality">municipality（自治体）</option>
+                <option value="other">other（その他）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="event-date">採集年月日（<code>eventDate</code>: YYYY / YYYY-MM / YYYY-MM-DD）</label>
+              <input id="event-date" name="eventDate" type="text" placeholder="例: 1998 / 2023-08 / 2005-03-01" />
+            </div>
+            <div class="field">
+              <label for="limit-input">表示上限（<code>limit</code>: 1–50、既定 20）</label>
+              <input id="limit-input" name="limit" type="text" placeholder="20" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="search-button" class="primary">検索する</button>
+            <button type="button" id="clear-button" class="secondary">入力をクリア</button>
+            <span id="engine-status" class="engine-status">辞書を読み込み中...</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="result-heading">
+        <div class="result-header">
+          <h2 id="result-heading">検索結果</h2>
+          <span id="data-version" class="meta-chip">dataVersion: -</span>
+        </div>
+
+        <p class="readonly-note">
+          候補が1件だけでも自動確定はしません。候補をクリックしても採集地は確定・保存されません。
+        </p>
+
+        <div id="result-summary" class="summary-grid" hidden>
+          <div class="summary-box">
+            <h3>原文（変更されません）</h3>
+            <dl class="kv">
+              <dt>verbatimLocality</dt>
+              <dd><pre id="out-verbatim" class="verbatim-box"></pre></dd>
+              <dt>eventDate</dt>
+              <dd><code id="out-event-date"></code></dd>
+            </dl>
+          </div>
+          <div class="summary-box">
+            <h3>判定・件数・警告</h3>
+            <dl class="kv">
+              <dt>status</dt>
+              <dd><span id="out-status" class="status-badge"></span></dd>
+              <dt>表示件数 / 総件数</dt>
+              <dd><strong id="out-counts"></strong></dd>
+              <dt>warnings</dt>
+              <dd><div id="out-warnings" class="chip-list"></div></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div id="candidates-container" class="candidates-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

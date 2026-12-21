@@ -1,0 +1,23 @@
+area	context_country_code	recorded_name	references_semicolon	relation	date_or_year	source_url	notes
+Japan	JP	天津小湊町	鴨川市	merger	2005-02-11	https://www.city.kamogawa.lg.jp/site/20th-anniversary/	当時の町名は保持。現市全域と同じ意味ではない
+Japan	JP	旧鴨川市	新鴨川市	same_name_boundary_change	2005-02-11	https://www.city.kamogawa.lg.jp/site/20th-anniversary/	同名でも境界が同じとは扱わない
+Japan	JP	上九一色村	甲府市;富士河口湖町	split	2006-03-01	https://www.city.kofu.yamanashi.jp/koutuss_seisaku/documents/kaizenkeikaku.pdf#page=1	集落が不明なら両候補
+Vietnam	VN	Kon Tum Province	Quảng Ngãi Province	merger		https://vbpl.moj.gov.vn/thanhphohochiminh/Pages/vbpq-toanvan.aspx?ItemID=179501	決議効力2025-06-12と新体制運用2025-07-01を区別。市と省を混同しない
+Vietnam	VN	Kon Tum	Kon Tum Province;Kon Tum City	ambiguous_label_2023		https://vbpl.moj.gov.vn/thanhphohochiminh/Pages/vbpq-toanvan.aspx?ItemID=179501	2023年の原文が市か省か不明。現行のKon Tum wardは旧省ではない
+Vietnam	VN	Saigon	Ho Chi Minh City	name_correspondence		https://www.gov.uk/government/publications/place-and-country-of-birth/place-and-country-of-birth-accessible	英国公的対応表による。行政境界・改名日を推定しない
+India	IN	Calcutta	Kolkata	rename_act_year	2001	https://sarthac.gov.in/view-act-rule-file?file_id=206#page=3	法令年。施行日を補わない
+India	IN	Bombay	Mumbai	name_correspondence		https://www.gov.uk/government/publications/place-and-country-of-birth/place-and-country-of-birth-accessible	境界の同一性や改名日を推定しない
+Taiwan	TW	Takao	Kaohsiung	rename_year	1920	https://takao.kcg.gov.tw/article/3475	1924年の市制とは別
+Myanmar	MM	Burma	Myanmar	country_name_change_year	1989	https://geonames.nga.mil/geonames/GNSSearch/GNSDocs/pdfdocs/fnc/Burma_Statement_Latest.pdf#page=1	原表記は保持。言語・命名機関で用法が異なる
+Myanmar	MM	Rangoon	Yangon	conventional_name		https://geonames.nga.mil/geonames/GNSSearch/GNSDocs/pdfdocs/fnc/Burma_Statement_Latest.pdf#page=1	慣用名の関係を法的変更とはみなさない
+Türkiye	TR	Turkey	Türkiye	international_display_name	2022	https://www.iletisim.gov.tr/turkce/dis_basinda_turkiye/detay/bm-turkiyenin-yabanci-dildeki-ismini-degistirdi	国際表記。領域の変更ではない
+Australia	AU	Ayers Rock / Uluru	Uluru / Ayers Rock	dual_name_order	2002-11-06	https://www.ntlis.nt.gov.au/placenames/view.jsp?id=10532	片方を自動で削らない
+New Zealand	NZ	Mount Egmont;Mount Taranaki	Taranaki Maunga	name_correspondence		https://www.linz.govt.nz/our-work/new-zealand-geographic-board/place-name-stories/place-names-cooks-voyages	版と法的発効日を個別に確認
+New Zealand	NZ	Mount Cook	Mount Stokes;Aoraki / Mount Cook	historical_name_collision		https://www.linz.govt.nz/our-work/new-zealand-geographic-board/place-name-stories/place-names-cooks-voyages/endeavour-inlet	1855年の海図と現在の用法は別。年代・島・資料が必要
+South Africa	ZA	Port Elizabeth	Gqeberha	gazette_publication	2021-02-23	https://www.gov.za/sites/default/files/gcis_document/202102/44181gon114.pdf	官報掲載の日付
+South Africa	ZA	Pretoria	City of Tshwane	city_vs_municipality		https://www.gov.za/about-sa/south-africas-provinces	入れ子の別単位。単純改名として変換しない
+South Africa	ZA	Lyttelton	Centurion	name_correspondence		https://www.statssa.gov.za/?id=11390&page_id=4286	旧市の行政再編に留意。詳細な町名との同一視は禁止
+United States	US	Valdez-Cordova Census Area	Chugach Census Area;Copper River Census Area	split	2019-01-02	https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.2010.html	旧統計地域からどちらかを推定しない
+Global		Czechoslovakia	Czechia;Slovakia	historical_area_multiple		https://unstats.un.org/unsd/methodology/m49/	旧国名を片方へ寄せない
+Global		Netherlands Antilles	Bonaire, Sint Eustatius and Saba;Curaçao;Sint Maarten (Dutch part)	historical_area_multiple		https://unstats.un.org/unsd/methodology/m49/	旧統計地域。島の手がかりがあるときだけ絞る
+Global		Sudan (former)	Sudan;South Sudan	historical_area_multiple		https://unstats.un.org/unsd/methodology/m49/	採集時期・下位地名が必要

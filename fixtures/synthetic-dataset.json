@@ -1,0 +1,324 @@
+{
+  "manifest": {
+    "schemaVersion": "0.1.0",
+    "datasetId": "synthetic-specimen-locality-v0.1",
+    "dataVersion": "0.1.0-synthetic.1",
+    "sourceDescription": "synthetic: Fictional gazetteer fixture for Specimen Locality Kit v0.1 tests and demo. Contains no real collection records, coordinates, or authoritative place master data.",
+    "redistributionTerms": "synthetic test fixture only; do not treat as authoritative geographic data."
+  },
+  "places": [
+    {
+      "recordId": "rec-place-001",
+      "placeId": "syn:place:mt-aoba-jp",
+      "name": "Mount Aoba",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture", "Higashi District"],
+      "featureType": "mountain"
+    },
+    {
+      "recordId": "rec-place-002",
+      "placeId": "syn:place:mt-aoba-fr",
+      "name": "Mount Aoba",
+      "countryCode": "FR",
+      "adminPath": ["FR", "Val-Clair Region", "Montagne Dept"],
+      "featureType": "mountain"
+    },
+    {
+      "recordId": "rec-place-003",
+      "placeId": "syn:place:kiri-river-jp",
+      "name": "Kiri",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture"],
+      "featureType": "river"
+    },
+    {
+      "recordId": "rec-place-004",
+      "placeId": "syn:place:kiri-mountain-jp",
+      "name": "Kiri",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture"],
+      "featureType": "mountain"
+    },
+    {
+      "recordId": "rec-place-005",
+      "placeId": "syn:place:muni-takahara-old",
+      "name": "Takahara Town",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture", "Minami County"],
+      "featureType": "municipality"
+    },
+    {
+      "recordId": "rec-place-006",
+      "placeId": "syn:place:muni-shin-takahara",
+      "name": "Shin-Takahara City",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture"],
+      "featureType": "municipality"
+    },
+    {
+      "recordId": "rec-place-007",
+      "placeId": "syn:place:muni-futamata-old",
+      "name": "Futamata Village",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture", "Kita County"],
+      "featureType": "municipality"
+    },
+    {
+      "recordId": "rec-place-008",
+      "placeId": "syn:place:muni-kita-city",
+      "name": "Kita City",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture"],
+      "featureType": "municipality"
+    },
+    {
+      "recordId": "rec-place-009",
+      "placeId": "syn:place:muni-minami-city",
+      "name": "Minami City",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Prefecture"],
+      "featureType": "municipality"
+    },
+    {
+      "recordId": "rec-place-010",
+      "placeId": "syn:place:rantum-city",
+      "name": "Ran Tum",
+      "countryCode": "VR",
+      "adminPath": ["VR", "Ran Tum Province", "Ran Tum City"],
+      "featureType": "municipality"
+    },
+    {
+      "recordId": "rec-place-011",
+      "placeId": "syn:place:rantum-province",
+      "name": "Ran Tum",
+      "countryCode": "VR",
+      "adminPath": ["VR", "Ran Tum Province"],
+      "featureType": "locality"
+    },
+    {
+      "recordId": "rec-place-012",
+      "placeId": "syn:place:island-midori-a",
+      "name": "Midori Island",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Nishi Prefecture"],
+      "featureType": "island"
+    },
+    {
+      "recordId": "rec-place-013",
+      "placeId": "syn:place:island-midori-b",
+      "name": "Midori-jima",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Higashi Prefecture"],
+      "featureType": "island"
+    },
+    {
+      "recordId": "rec-place-014",
+      "placeId": "syn:place:unionia-port-a",
+      "name": "Port Sol",
+      "countryCode": "XA",
+      "adminPath": ["XA", "North Sector"],
+      "featureType": "locality"
+    },
+    {
+      "recordId": "rec-place-015",
+      "placeId": "syn:place:unionia-port-b",
+      "name": "Port Sol",
+      "countryCode": "XB",
+      "adminPath": ["XB", "South Sector"],
+      "featureType": "locality"
+    }
+  ],
+  "names": [
+    {
+      "recordId": "rec-name-001",
+      "placeId": "syn:place:mt-aoba-jp",
+      "name": "Mount Aoba",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-002",
+      "placeId": "syn:place:mt-aoba-fr",
+      "name": "Mount Aoba",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-003",
+      "placeId": "syn:place:kiri-river-jp",
+      "name": "Kiri",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-004",
+      "placeId": "syn:place:kiri-mountain-jp",
+      "name": "Kiri",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-005",
+      "placeId": "syn:place:muni-takahara-old",
+      "name": "Takahara Town",
+      "nameType": "historical",
+      "validFrom": "1955-04-01",
+      "validToExclusive": "2005-03-01"
+    },
+    {
+      "recordId": "rec-name-006",
+      "placeId": "syn:place:muni-takahara-old",
+      "name": "高原町",
+      "nameType": "historical",
+      "validFrom": "1955-04-01",
+      "validToExclusive": "2005-03-01"
+    },
+    {
+      "recordId": "rec-name-007",
+      "placeId": "syn:place:muni-shin-takahara",
+      "name": "Shin-Takahara City",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-008",
+      "placeId": "syn:place:muni-futamata-old",
+      "name": "Futamata Village",
+      "nameType": "historical",
+      "validFrom": "1960-01-01",
+      "validToExclusive": "2008-04-01"
+    },
+    {
+      "recordId": "rec-name-009",
+      "placeId": "syn:place:muni-kita-city",
+      "name": "Kita City",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-010",
+      "placeId": "syn:place:muni-minami-city",
+      "name": "Minami City",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-011",
+      "placeId": "syn:place:rantum-city",
+      "name": "Ran Tum",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-012",
+      "placeId": "syn:place:rantum-province",
+      "name": "Ran Tum",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-016",
+      "placeId": "syn:place:island-midori-a",
+      "name": "Midori Island",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-017",
+      "placeId": "syn:place:island-midori-a",
+      "name": "Midori-jima",
+      "nameType": "alias"
+    },
+    {
+      "recordId": "rec-name-018",
+      "placeId": "syn:place:island-midori-a",
+      "name": "Ｍｉｄｏｒｉ－ｊｉｍａ",
+      "nameType": "alias"
+    },
+    {
+      "recordId": "rec-name-019",
+      "placeId": "syn:place:island-midori-b",
+      "name": "Midori-jima",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-020",
+      "placeId": "syn:place:unionia-port-a",
+      "name": "Port Sol",
+      "nameType": "canonical"
+    },
+    {
+      "recordId": "rec-name-021",
+      "placeId": "syn:place:unionia-port-b",
+      "name": "Port Sol",
+      "nameType": "canonical"
+    }
+  ],
+  "successorRelations": [
+    {
+      "recordId": "rec-succ-001",
+      "fromPlaceId": "syn:place:muni-takahara-old",
+      "toPlaceId": "syn:place:muni-shin-takahara",
+      "effectiveFrom": "2005-03-01"
+    },
+    {
+      "recordId": "rec-succ-002",
+      "fromPlaceId": "syn:place:muni-futamata-old",
+      "toPlaceId": "syn:place:muni-kita-city",
+      "effectiveFrom": "2008-04-01"
+    },
+    {
+      "recordId": "rec-succ-003",
+      "fromPlaceId": "syn:place:muni-futamata-old",
+      "toPlaceId": "syn:place:muni-minami-city",
+      "effectiveFrom": "2008-04-01"
+    }
+  ],
+  "countryAliases": [
+    {
+      "recordId": "rec-country-001",
+      "countryCode": "JP",
+      "alias": "Japan"
+    },
+    {
+      "recordId": "rec-country-002",
+      "countryCode": "JP",
+      "alias": "日本"
+    },
+    {
+      "recordId": "rec-country-003",
+      "countryCode": "JP",
+      "alias": "JP"
+    },
+    {
+      "recordId": "rec-country-004",
+      "countryCode": "FR",
+      "alias": "France"
+    },
+    {
+      "recordId": "rec-country-005",
+      "countryCode": "FR",
+      "alias": "フランス"
+    },
+    {
+      "recordId": "rec-country-006",
+      "countryCode": "FR",
+      "alias": "FR"
+    },
+    {
+      "recordId": "rec-country-007",
+      "countryCode": "VR",
+      "alias": "Veridia"
+    },
+    {
+      "recordId": "rec-country-008",
+      "countryCode": "VR",
+      "alias": "ヴェリディア"
+    },
+    {
+      "recordId": "rec-country-009",
+      "countryCode": "VR",
+      "alias": "VR"
+    },
+    {
+      "recordId": "rec-country-010",
+      "countryCode": "XA",
+      "alias": "Unionia"
+    },
+    {
+      "recordId": "rec-country-011",
+      "countryCode": "XB",
+      "alias": "Unionia"
+    }
+  ]
+}
