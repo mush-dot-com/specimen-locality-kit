@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -343,5 +343,46 @@ describe("Specimen Locality Kit v0.1 acceptance tests (L01-L11)", () => {
     assert.deepEqual(ambiguous.warnings, ["ambiguous_country"]);
     assert.equal(ambiguous.candidates.length, 0);
     assert.equal(ambiguous.totalCandidates, 0);
+  });
+
+  it("issue #1: includes linked quickstart and ensures all relative README links are packaged", () => {
+    const pkg = JSON.parse(readFileSync(resolve(process.cwd(), "package.json"), "utf8")) as {
+      files?: string[];
+    };
+    const patterns = pkg.files ?? [];
+    assert.equal(patterns.includes("examples/quickstart.mjs"), true, "package.json files must include examples/quickstart.mjs");
+    assert.equal(patterns.includes("examples"), false, "do not broaden package.json files to the whole examples directory");
+    assert.equal(existsSync(resolve(process.cwd(), "examples/quickstart.mjs")), true);
+
+    const isPackaged = (relPath: string): boolean => {
+      const normalized = relPath.replace(/^\.\//, "");
+      if (["LICENSE", "README.md", "package.json"].includes(normalized)) return true;
+      return patterns.some((pat) => {
+        const clean = pat.replace(/^\.\//, "").replace(/\/$/, "");
+        if (clean === normalized) return true;
+        if (clean.includes("*")) {
+          const escaped = clean.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*");
+          return new RegExp(`^${escaped}$`).test(normalized);
+        }
+        return normalized.startsWith(`${clean}/`);
+      });
+    };
+
+    const broken: string[] = [];
+    for (const readme of ["README.md", "README.ja.md"]) {
+      const full = resolve(process.cwd(), readme);
+      if (!existsSync(full)) continue;
+      const text = readFileSync(full, "utf8");
+      for (const match of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+        const rawTarget = (match[1] ?? "").trim();
+        if (!rawTarget || /^(?:https?:|mailto:|#)/i.test(rawTarget)) continue;
+        const target = rawTarget.split("#")[0] ?? "";
+        if (!target) continue;
+        if (!existsSync(resolve(process.cwd(), target)) || !isPackaged(target)) {
+          broken.push(`${readme} -> ${target}`);
+        }
+      }
+    }
+    assert.deepEqual(broken, [], `Unpackaged or missing README link targets: ${broken.join(", ")}`);
   });
 });

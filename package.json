@@ -1,6 +1,6 @@
 {
   "name": "specimen-locality-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,7 +13,8 @@
     "README.md",
     "THIRD-PARTY-LICENSES.md",
     "DATA-SOURCES.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "examples/quickstart.mjs"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

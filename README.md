@@ -2,7 +2,7 @@
 
 Research historical localities on specimen labels without losing the original wording. Review dates, evidence and possible modern names offline.
 
-**[Try it in your browser](https://mush-dot-com.github.io/specimen-locality-kit/)** · [All 7 tools / 用途別一覧](#biolabeler-tools) · [Download v0.2.0](https://github.com/mush-dot-com/specimen-locality-kit/releases/tag/v0.2.0) · [Related project](https://github.com/mush-dot-com/specimen-world-history-data)
+**[Try it in your browser](https://mush-dot-com.github.io/specimen-locality-kit/)** · [All 7 tools / 用途別一覧](#biolabeler-tools) · [Download v0.2.1](https://github.com/mush-dot-com/specimen-locality-kit/releases/tag/v0.2.1) · [Related project](https://github.com/mush-dot-com/specimen-world-history-data)
 
 Select World History and search for 上九一色村. Compare the two reference areas before choosing a match.<br>
 実出典モードで「上九一色村」を検索。合併・分割後の候補を比較できます。
@@ -12,7 +12,7 @@ Select World History and search for 上九一色村. Compare the two reference a
 [Open the runnable example / 実行用サンプル](examples/quickstart.mjs)
 
 ```sh
-npm install https://github.com/mush-dot-com/specimen-locality-kit/releases/download/v0.2.0/specimen-locality-kit-0.2.0.tgz
+npm install https://github.com/mush-dot-com/specimen-locality-kit/releases/download/v0.2.1/specimen-locality-kit-0.2.1.tgz
 ```
 
 Save as `example.mjs` and run `node example.mjs` after installing in an empty project.<br>
